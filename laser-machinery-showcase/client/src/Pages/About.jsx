@@ -18,10 +18,11 @@ const steps = [
 ];
 
 const industries = [
-  'Automotive Components', 'Construction & PEB', 'Elevators & Lifts', 
-  'Kitchen Equipment', 'HVAC & Ducting', 'Electrical Panels', 
-  'Agricultural Equipment', 'General Fabrication'
+  'Sheet Metal Fabrication', 'Pharmaceutical Industry', 'Space & Aerospace', 
+  'Railway Projects', 'Automobile Manufacturing', 'Elevator & Escalator', 
+  'Electrical Control Panels', 'Earth Moving Equipment','Mobile & Tower Manufacturing'
 ];
+
 
 const supportServices = [
   { title: "Installation & Training", desc: "Experienced engineers ensure seamless setup while providing comprehensive training." },

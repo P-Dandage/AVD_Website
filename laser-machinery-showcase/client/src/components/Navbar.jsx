@@ -22,7 +22,7 @@ export default function Navbar({ onOpenQuoteModal }) {
       category: "fiber-laser",
       subItems: [
         "Single Table Economical  Fiber Laser Cutting Machine",
-        "Fiber Laser Cutting Machine with Autopilot changer",
+        "Fiber Laser Cutting Machine with Autopallet changer",
         "Heavy duity Laser Cutting Machine ",
       
       ]

@@ -22,6 +22,129 @@ function Reveal({ children, delay = 0, y = 30, className, once = true }) {
   );
 }
 
+/* =========================================================
+   TECHNICAL SPECIFICATIONS  (spec table with icons)
+   Reads the same "Label: value | Label: value" text you already
+   have in productsCatalog.js, so no catalogue changes are needed.
+   - "Label: value"                       -> a table row
+   - "Label: BrandA / BrandB" (no digits) -> a row listing the options
+   - text with no label                   -> one "Key features" row with tick tags
+   ========================================================= */
+
+const specIcons = {
+  bolt: <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />,
+  ruler: (<><path d="M3 17L17 3l4 4L7 21z" /><path d="M7 13l2 2M10 10l2 2M13 7l2 2" /></>),
+  gauge: (<><path d="M3.5 17a9 9 0 1 1 17 0" /><path d="M12 14l4-5" /><circle cx="12" cy="14" r="1.4" /></>),
+  target: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></>),
+  layers: (<><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></>),
+  weight: (<><path d="M6 8h12l2 13H4z" /><circle cx="12" cy="5" r="2.2" /></>),
+  sliders: (<><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" /><path d="M1 14h6M9 8h6M17 16h6" /></>),
+  cpu: (<><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /></>),
+  check: (<><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></>),
+};
+
+function SpecIcon({ name }) {
+  return (
+    <svg
+      className="spec-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {specIcons[name] || specIcons.sliders}
+    </svg>
+  );
+}
+
+// Tidy typing in the catalogue text: 1500x3000mm -> 1500 × 3000 mm, 1.5kW - 20kW -> 1.5 kW – 20 kW
+function prettifySpec(text) {
+  return text
+    .replace(/(\d)\s*[xX]\s*(?=\d)/g, '$1 × ')
+    .replace(/(\d)\s*(kW|kw|KW|mm|m\/min|r\/min)/g, (_, d, u) => `${d} ${u.toLowerCase() === 'kw' ? 'kW' : u}`)
+    .replace(/\s+-\s+/g, ' – ')
+    .replace(/([A-Za-z])-(?=\d)/g, '$1 – ');
+}
+
+function pickIcon(label, value) {
+  if (/source|controller|brand/i.test(label)) return 'cpu';
+  if (/tonnage/i.test(label) || /\d\s*T\b/.test(value)) return 'weight';
+  if (/speed/i.test(label)) return 'gauge';
+  if (/accuracy|precision/i.test(label)) return 'target';
+  if (/thickness/i.test(label)) return 'layers';
+  if (/power|kw/i.test(label) || /kw/i.test(value)) return 'bolt';
+  if (/table|width|length|size|height/i.test(label)) return 'ruler';
+  return 'sliders';
+}
+
+function parseSpecs(text = '') {
+  const rows = [];
+  const features = [];
+
+  text
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .forEach((part) => {
+      const idx = part.indexOf(':');
+      if (idx === -1) {
+        features.push(prettifySpec(part.replace(/\s+/g, ' ')));
+        return;
+      }
+      const label = part.slice(0, idx).replace(/\s+/g, ' ').trim().replace(/contoller/i, 'Controller');
+      const rawValue = part.slice(idx + 1).replace(/\s+/g, ' ').trim();
+      if (!rawValue) {
+        features.push(label);
+        return;
+      }
+      // "IPG / Raycus / Maxphotonics" (no numbers) -> one row listing the options
+      if (rawValue.includes('/') && !/\d/.test(rawValue)) {
+        const items = rawValue.split('/').map((s) => s.trim()).filter(Boolean);
+        rows.push({ label, value: items.join(' / '), icon: pickIcon(label, rawValue) });
+        return;
+      }
+      rows.push({ label, value: prettifySpec(rawValue), icon: pickIcon(label, rawValue) });
+    });
+
+  return { rows, features };
+}
+
+function SpecSheet({ specifications }) {
+  const { rows, features } = parseSpecs(specifications);
+  if (!rows.length && !features.length) return null;
+
+  return (
+    <section className="spec-sheet" aria-labelledby="spec-title">
+      <h3 id="spec-title" className="spec-title">Technical Specifications</h3>
+
+      <dl className="spec-list">
+        {rows.map((r, i) => (
+          <Reveal key={`${r.label}-${i}`} className="spec-row" delay={i * 0.05} y={12}>
+            <dt><SpecIcon name={r.icon} />{r.label}</dt>
+            <dd>{r.value}</dd>
+          </Reveal>
+        ))}
+
+        {features.length > 0 && (
+          <Reveal className="spec-row" delay={rows.length * 0.05} y={12}>
+            <dt><SpecIcon name="check" />Key features</dt>
+            <dd>
+              <div className="spec-chips">
+                {features.map((f) => (
+                  <span className="spec-chip is-feature" key={f}>{f}</span>
+                ))}
+              </div>
+            </dd>
+          </Reveal>
+        )}
+      </dl>
+    </section>
+  );
+}
+
 export default function Products({ onOpenQuoteModal }) {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -115,10 +238,7 @@ export default function Products({ onOpenQuoteModal }) {
               <h1 className="product-detail-title">{currentProductToShow.name}</h1>
               <p className="product-detail-desc">{currentProductToShow.description}</p>
 
-              <div className="product-specs-box">
-                <h3>Technical Specifications:</h3>
-                <p>{currentProductToShow.specifications}</p>
-              </div>
+              <SpecSheet specifications={currentProductToShow.specifications} />
 
               <Link
                 to={`/contact?inquiry=${encodeURIComponent(currentProductToShow.name)}`}

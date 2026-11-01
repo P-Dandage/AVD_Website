@@ -101,7 +101,7 @@ export const catalogData = [
     categoryName: "Shearing Machine",
     image: "Shearing_machine.png",
     description: "High-speed hydraulic guillotine shearing machine built for clean, accurate, and repeatable metal sheet cuts.",
-    specifications: "Thickness: 4mm - 25mm | Length: 1500mm - 6000mm | Contoller: Cyblec/Delta/Delem | Blade Gap Quick Adjustment"
+    specifications: "Thickness: 4mm - 25mm | Length: 1500mm - 6000mm | Controller: Cyblec/Delta/Delem | Blade Gap Quick Adjustment"
   },
   {
     id: 12,
