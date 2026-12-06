@@ -140,6 +140,13 @@ export default function Contact() {
                 <p>{siteConfig.email}</p>
               </div>
             </Reveal>
+            <Reveal className="contact-detail-block" delay={0.4}>
+              <div className="contact-icon-box">🌐</div>
+              <div>
+                <h3>Website</h3>
+                <p>{siteConfig.website}</p>
+              </div>
+            </Reveal>
 
             <Reveal className="branches-tag-box" delay={0.5}>
               <strong>Our Branches:</strong>

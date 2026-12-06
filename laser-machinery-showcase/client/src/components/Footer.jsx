@@ -110,6 +110,18 @@ export default function Footer() {
               <a href={siteConfig.emailHref}>{siteConfig.email}</a>
             </div>
           </div>
+
+          <div className="contact-row">
+            <svg className="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" strokeWidth="2" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+            </svg>
+            <div className="contact-text">
+              <a href={`https://${siteConfig.website}`} target="_blank" rel="noopener noreferrer">
+                {siteConfig.website}
+              </a>
+            </div>
+          </div>
         </div>
 
       </div>

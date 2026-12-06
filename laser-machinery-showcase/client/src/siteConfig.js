@@ -5,6 +5,7 @@ export const siteConfig = {
   whatsapp: '919823224498',
   email: 'ravidandage80@gmail.com',
   emailHref: 'mailto:ravidandage80@gmail.com',
+  website: 'www.avdmachinetools.com',
 
   // AVD Office Details
   address: 'Sector No. 16, Plot No. 35, Tulasi Aryan Apt. 202, Chinchwad, Pune - 411 019',
