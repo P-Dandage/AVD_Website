@@ -30,10 +30,10 @@ export default function Home() {
 
   // Your machine images
   const slideImages = [
-    "Laser.png",
-    "Plasma.png",
-    "Press.png",
-    "Shearing.png"
+    "Laser.webp",
+    "Plasma.webp",
+    "Press.webp",
+    "Shearing.webp"
   ];
 
   //Application Marquee Logic
@@ -151,7 +151,7 @@ export default function Home() {
         </Reveal>
         <Reveal className="about-image-container" delay={0.3}>
           {/* Using the laser machine image as a placeholder for the about section */}
-          <img src="Plasma.png" alt="AVD Machine Tools Facility" className="about-image" />
+          <img src="Plasma.webp" alt="AVD Machine Tools Facility" className="about-image" />
         </Reveal>
       </section>
 

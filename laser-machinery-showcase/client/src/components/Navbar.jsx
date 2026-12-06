@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
-import logo from '../assets/logo2.png';
+import logo from '../assets/logo2.webp';
 
 export default function Navbar({ onOpenQuoteModal }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

@@ -23,9 +23,9 @@ function Reveal({ children, delay = 0, y = 30, className, once = true }) {
 
 export default function Client() {
   const clientList = [
-    { name: "Swapnil Electricals Private Limited Nashik", sector: "Control Panel and Solar System", logo:"Swapnil.png" },
-    { name: "Shreenath Engineering Nashik", sector: "Heavy Sheet Metal Fabricator", logo:"Shreenath.png" },
-    { name: "Sasa Enggetech Pune", sector: "Automobile", logo:"Sasa.png" },
+    { name: "Swapnil Electricals Private Limited Nashik", sector: "Control Panel and Solar System", logo:"Swapnil.webp" },
+    { name: "Shreenath Engineering Nashik", sector: "Heavy Sheet Metal Fabricator", logo:"Shreenath.webp" },
+    { name: "Sasa Enggetech Pune", sector: "Automobile", logo:"Sasa.webp" },
     { name: "MB Electrical Pune", sector: "Electrica Control Panel", logo:"" },
     { name: "Saish Laser tech Pune", sector: "Laser Cutting Bending and Heavy Fabrication", logo:"" },
     { name: "Unique Laser Pune", sector: "Job Work in Laser Cutting and Bending", logo:"" },

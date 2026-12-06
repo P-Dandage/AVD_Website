@@ -5,36 +5,36 @@ export const productsData = [
     id: 1,
     name: "CNC Fiber Laser Cutting Machine",
     description: "High-precision cutting machine for sheet metal processing with advanced fiber laser technology.",
-    image: "Heavy_duty.png"
+    image: "Heavy_duty.webp"
   },
   {
     id: 2,
     name: "CNC Plasma Cutting Machine",
     description: "Robust and reliable plasma cutting system designed for heavy-duty industrial applications.",
-    image: "Gantry.png"
+    image: "Gantry.webp"
   },
   {
     id: 3,
     name: "CNC Shearing Machine",
     description: "High-speed hydraulic shearing machine built for clean, accurate, and repeatable metal cuts.",
-    image: "Shearing_machine.png"
+    image: "Shearing_machine.webp"
   },
   {
     id: 4,
     name: "CNC Press Brake",
     description: "High-speed hydraulic shearing machine built for clean, accurate, and repeatable metal cuts.",
-    image: "Cnc_press.png"
+    image: "Cnc_press.webp"
   },
   {
     id: 5,
     name: "Hydraulic Press",
     description: "High-speed hydraulic press machine built for clean, accurate, and repeatable metal cuts.",
-    image: "Hydraulic_machine.png"
+    image: "Hydraulic_machine.webp"
   },{
     id: 6,
     name: "Spares & Consumables",
     description: "High-speed Spares & Consumables machine built for clean, accurate, and repeatable metal cuts.",
-    image: "Spare.png"
+    image: "Spare.webp"
   }
   // You can add more machines here as needed!
 ];

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './QuoteModal.css';
-import logo from '../assets/logo2.png';
+import logo from '../assets/logo2.webp';
 
 export default function QuoteModal({ isOpen, onClose, initialRequirement = '' }) {
   const [formData, setFormData] = useState({

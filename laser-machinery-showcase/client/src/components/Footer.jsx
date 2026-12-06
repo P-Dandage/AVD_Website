@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
-import logo from '../assets/logo2.png';
+import logo from '../assets/logo2.webp';
 import { siteConfig } from '../siteConfig';
 
 export default function Footer() {
