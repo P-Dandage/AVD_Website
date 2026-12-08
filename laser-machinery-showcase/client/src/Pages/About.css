@@ -421,6 +421,12 @@
 }
 
 @media (max-width: 768px) {
+  .abt-h2,
+  .abt-head p {
+    white-space: normal;
+    max-width: 100%;
+  }
+
   .cta-buttons-group {
     flex-direction: column;
   }
