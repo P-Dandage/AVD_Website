@@ -244,7 +244,7 @@ export default function Products({ onOpenQuoteModal }) {
                 to={`/contact?inquiry=${encodeURIComponent(currentProductToShow.name)}`}
                 className="product-enquire-btn"
               >
-                Enquire Now
+                Inquire Now
               </Link>
             </Reveal>
           </div>
