@@ -4,6 +4,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import SuccessModal from '../components/SuccessModal';
 import './Contact.css';
 import { siteConfig } from '../siteConfig';
+import { usePageSEO } from '../hooks/usePageSEO';
+
+
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -37,6 +40,13 @@ export default function Contact() {
 
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Inside Contact component:
+usePageSEO({
+  title: 'Contact AVD Machine Tools | Chinchwad, Pune - 411 019',
+  description:
+    'Contact AVD Machine Tools at Aryan Apt. 202, Chinchwad, Pune - 411 019 or call +91 98232 24498 for sheet metal machinery quotations and support.',
+  path: '/contact',
+});
 
   useEffect(() => {
     if (inquiryProduct) {

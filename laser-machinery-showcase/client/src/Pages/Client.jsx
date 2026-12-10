@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import './Client.css';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 
 const ease = [0.22, 1, 0.36, 1];
@@ -30,6 +31,13 @@ export default function Client() {
     { name: "Saish Laser tech Pune", sector: "Laser Cutting Bending and Heavy Fabrication", logo:"" },
     { name: "Unique Laser Pune", sector: "Job Work in Laser Cutting and Bending", logo:"" },
   ];
+  // Inside Clients component:
+  usePageSEO({
+    title: 'Our Clients & Industrial Partners | AVD Machine Tools Pune',
+    description:
+      'Trusted by sheet metal fabricators and industrial manufacturers across Pune and Maharashtra for CNC laser cutting, press brakes, and hydraulic machinery.',
+    path: '/client',
+  });
 
   return (
     <div className="client-page">

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import './Application.css';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -32,7 +33,13 @@ export default function Application() {
     { name: "Earth Moving Equipment", img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" },
     { name: "Mobile & Tower Manufacturing", img: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80" }
   ];
-
+// Inside Applications component:
+  usePageSEO({
+    title: 'Industrial Applications | AVD Machine Tools (AVDMachines)',
+    description:
+      'Sheet metal fabrication and industrial machinery applications served by AVD Machine Tools in Pune—automotive, electrical enclosures, heavy engineering & precision cutting.',
+    path: '/application',
+  });
   return (
     <div className="application-page">
       

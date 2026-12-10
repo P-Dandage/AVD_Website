@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import './About.css';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 const reasons = [
   { icon: 'check', title: 'Conception To Finalization', desc: 'We recommend the machine your material and volume need, not the most expensive model.' },
@@ -64,6 +65,13 @@ function Reveal({ children, delay = 0, y = 30, className, once = true }) {
 }
 
 export default function About() {
+  // Inside About component:
+usePageSEO({
+  title: 'About AVD Machine Tools (AVDMachines) | Chinchwad, Pune',
+  description:
+    'Learn about AVD Machine Tools (Est. 2018), led by Ravindra C. Dandage in Chinchwad, Pune—delivering reliable sheet metal machinery and technical service support.',
+  path: '/about',
+});
   return (
     <div className="about-page">
       

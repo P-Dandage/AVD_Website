@@ -3,6 +3,7 @@ import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { catalogData } from '../components/productsCatalog';
 import './Products.css';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 // Reusable animation configuration
 const ease = [0.22, 1, 0.36, 1];
@@ -153,6 +154,13 @@ export default function Products({ onOpenQuoteModal }) {
 
   const [detailedProduct, setDetailedProduct] = useState(null);
 
+// Inside Products component:
+usePageSEO({
+  title: 'Sheet Metal Machinery & Products | AVD Machine Tools Pune',
+  description:
+    'Explore CNC Fiber Laser Cutting Machines, CNC Plasma Cutters, CNC/NC Press Brakes, Shearing Machines, Hydraulic Presses & Spares from AVD Machine Tools in Pune.',
+  path: '/products',
+});
   // Reset the detail view whenever the URL filters change
   useEffect(() => {
     setDetailedProduct(null);

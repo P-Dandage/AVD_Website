@@ -14,6 +14,7 @@ import Application from './Pages/Application';
 import Gallery from './Pages/Gallery';
 import Client from './Pages/Client';
 import Contact from './Pages/Contact';
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   const [quoteModal, setQuoteModal] = useState({ isOpen: false, requirement: '' });
@@ -54,6 +55,8 @@ export default function App() {
         initialRequirement={quoteModal.requirement}
         onClose={closeQuoteModal}
       />
+      <Analytics />
     </div>
+    
   );
 }

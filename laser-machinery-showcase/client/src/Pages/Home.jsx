@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import QuoteModal from '../components/QuoteModal';
 import { productsData } from '../components/Products';
-
+import { usePageSEO } from '../hooks/usePageSEO';
 import './Home.css';
 
 const ease = [0.22, 1, 0.36, 1];
+
 
 function Reveal({ children, delay = 0, y = 30, className, once = true }) {
   const reduce = useReducedMotion();
@@ -28,6 +29,12 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
 
+  usePageSEO({
+    title: 'AVD Machine Tools (AVDMachines) | Sheet Metal Machinery in Pune',
+    description:
+      'AVD Machine Tools (AVDMachines) in Chinchwad, Pune supplies CNC Fiber Laser Cutting Machines, CNC Plasma Cutters, CNC/NC Press Brakes, Shearing Machines, Hydraulic Presses & Spares.',
+    path: '/',
+  });
   // Your machine images
   const slideImages = [
     "Laser.webp",

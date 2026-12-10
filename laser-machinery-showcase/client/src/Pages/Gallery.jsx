@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import './Gallery.css';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -21,6 +22,13 @@ function Reveal({ children, delay = 0, y = 30, className, once = true }) {
 }
 
 export default function Gallery() {
+  usePageSEO({
+    title: 'Gallery & Videos | AVD Machine Tools Pune',
+    description:
+      'View AVD Machine Tools machinery and company videos, including CNC press brakes, shearing machines, plasma cutters, and sheet metal solutions.',
+    path: '/gallery',
+  });
+
   return (
     <div className="gallery-page">
       
