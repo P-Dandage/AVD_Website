@@ -11,9 +11,9 @@
 ## Key Pages
 - [Home](https://www.avdmachines.com/): Overview of AVD Machine Tools and sheet metal machinery solutions in Pune.
 - [Products](https://www.avdmachines.com/products): Full catalog of sheet metal and industrial machinery with technical specifications.
-- [Applications](https://www.avdmachines.com/applications): Industrial fabrication and manufacturing applications served by AVD machinery.
+- [Applications](https://www.avdmachines.com/application): Industrial fabrication and manufacturing applications served by AVD machinery.
 - [About Us](https://www.avdmachines.com/about): Company background, engineering expertise, and support capabilities in Pune.
-- [Clients](https://www.avdmachines.com/clients): Industrial clients and fabrication partners.
+- [Clients](https://www.avdmachines.com/client): Industrial clients and fabrication partners.
 - [Contact](https://www.avdmachines.com/contact): Sales inquiries, machine quotations, and technical support in Chinchwad, Pune.
 
 ## Machinery & Product Categories
